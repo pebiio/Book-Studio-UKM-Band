@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Book Studio') — UKM Band BINUS</title>
+    @php
+        $logoPath = \App\Models\Setting::getValue('logo_path', 'images/LOGO-UKM-Band-PNG.png');
+    @endphp
+    <link rel="icon" type="image/png" href="{{ asset($logoPath) }}?v=1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
